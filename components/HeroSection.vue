@@ -93,7 +93,7 @@ onMounted(() => {
     <div class="rings" aria-hidden="true"><i /><i /><i /></div>
 
     <div class="container content">
-      <span class="eyebrow intro" style="--d: .2s">Mistress · Trainer · Muse</span>
+      <span class="eyebrow intro" style="--d: .2s">Trans Mistress · Sissy Trainer · Your Obsession</span>
       <h1 class="title" :aria-label="brand.name">
         <span v-for="(ch, i) in letters" :key="i" class="ch" :style="{ '--i': i }" aria-hidden="true">{{ ch }}</span>
       </h1>

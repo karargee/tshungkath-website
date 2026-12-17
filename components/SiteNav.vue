@@ -4,7 +4,8 @@ import { brand } from '~/data/site'
 const links = [
   { href: '#about', label: 'About' },
   { href: '#services', label: 'Services' },
-  { href: '#gallery', label: 'Gallery' },
+  { href: '#tasks', label: 'Tasks' },
+  { href: '#rules', label: 'Rules' },
   { href: '#pricing', label: 'Pricing' },
   { href: '#contact', label: 'Contact' }
 ]

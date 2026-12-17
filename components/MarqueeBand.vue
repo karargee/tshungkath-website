@@ -1,5 +1,5 @@
 <script setup lang="ts">
-const words = ['Domination', 'Sissy Training', 'Discretion', 'Online Sessions', 'Chastity', 'Findom', 'Worldwide']
+const words = ['Kneel', 'Obey', 'Domination', 'Sissy Training', 'Chastity', 'Findom', 'Tasks', 'Trans Takeover', 'Worship']
 </script>
 
 <template>

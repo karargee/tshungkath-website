@@ -30,6 +30,7 @@ function submit() {
           Tell me what you're looking for. Every request is read personally and handled with complete discretion.
         </p>
         <div v-reveal="300" class="info">
+          <a :href="brand.telegram" target="_blank" rel="noopener" class="tgl">✈ Telegram {{ brand.telegramHandle }} — fastest reply</a>
           <a :href="`mailto:${brand.email}`">✉ {{ brand.email }}</a>
           <span>🌍 Online sessions worldwide</span>
         </div>
@@ -80,6 +81,7 @@ function submit() {
 .lead { color: var(--muted); font-size: 1.1rem; margin: 1.5rem 0 2rem; max-width: 44ch; }
 .info { display: grid; gap: .7rem; margin-bottom: 2rem; }
 .info a:hover { color: var(--rose); }
+.tgl { color: #6fd0ff; font-weight: 600; }
 .socials { display: flex; gap: .7rem; flex-wrap: wrap; }
 .socials a {
   padding: .6rem 1.2rem;
