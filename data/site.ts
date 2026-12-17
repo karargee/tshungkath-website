@@ -132,21 +132,88 @@ export const pricing = [
   }
 ] as const
 
-// Spun on the task wheel. Keep them fun; real tasks are set in session.
-export const wheelTasks = [
-  { icon: '🧎', text: 'Kneel for 10 minutes' },
-  { icon: '💅', text: 'Paint your toes pink' },
-  { icon: '✍️', text: 'Write "I obey Mistress Kathy" 100 times' },
-  { icon: '👠', text: 'Wear heels for one hour' },
-  { icon: '💸', text: 'Send a tribute' },
-  { icon: '🔒', text: 'Stay locked for 24 hours' },
-  { icon: '🩲', text: 'Wear panties all day' },
-  { icon: '🎙️', text: 'Beg in a voice note' },
-  { icon: '💄', text: 'Full makeup, then send proof' },
-  { icon: '🙇', text: 'Edge and stop. No release today' },
-  { icon: '📸', text: 'Pose in your sissy outfit' },
-  { icon: '⛓️', text: 'Ask me for a punishment' }
-]
+// The spin wheels. forfeit = what a sub pays (as a tribute) to refuse the task.
+// All tributes are voluntary; this is a game for consenting adults.
+export const wheels = [
+  {
+    key: 'tasks',
+    label: 'Tasks',
+    icon: '📝',
+    colors: ['#ff2d95', '#2a0f25', '#8b3dff', '#1a0a20'],
+    items: [
+      { icon: '🧎', text: 'Kneel for 15 minutes, hands behind your back', forfeit: 20 },
+      { icon: '💅', text: 'Paint your toes pink and keep them that way all week', forfeit: 25 },
+      { icon: '✍️', text: 'Write "I obey Mistress Kathy" 100 times', forfeit: 20 },
+      { icon: '👠', text: 'Wear heels for two hours', forfeit: 30 },
+      { icon: '🔒', text: 'Stay locked for 48 hours', forfeit: 50 },
+      { icon: '🩲', text: 'Wear panties to work tomorrow', forfeit: 40 },
+      { icon: '🎙️', text: 'Send a voice note begging for permission', forfeit: 25 },
+      { icon: '💄', text: 'Full makeup, then send proof', forfeit: 35 },
+      { icon: '🙇', text: 'Edge three times. No release today', forfeit: 45 },
+      { icon: '📸', text: 'Pose in your sissy outfit and send it', forfeit: 40 },
+      { icon: '🍑', text: 'Wear your plug for one hour', forfeit: 50 },
+      { icon: '🐾', text: 'Crawl to your phone every time I message', forfeit: 30 },
+      { icon: '🧊', text: 'Ice cube on your thighs until it melts', forfeit: 25 },
+      { icon: '📵', text: 'No touching for 3 days', forfeit: 60 }
+    ]
+  },
+  {
+    key: 'tribute',
+    label: 'Tribute',
+    icon: '💸',
+    colors: ['#e8c27a', '#1c1206', '#ff2d95', '#120814'],
+    items: [
+      { icon: '💵', text: 'Tribute $15 and say thank you' },
+      { icon: '💸', text: 'Tribute $25. Right now' },
+      { icon: '👑', text: 'Tribute $50 and kneel while you send it' },
+      { icon: '💎', text: 'Tribute $100. Good pets pay' },
+      { icon: '🎁', text: 'Buy me something from my wishlist' },
+      { icon: '☕', text: 'Buy your Goddess a coffee. $10' },
+      { icon: '💅', text: 'Pay for my nails. $40' },
+      { icon: '👠', text: 'Fund my next heels. $75' },
+      { icon: '🔁', text: 'Tribute $5 for every hour you stay locked today' },
+      { icon: '🎲', text: 'Double it: tribute twice your last tribute' },
+      { icon: '🧾', text: 'Send a screenshot of your balance' },
+      { icon: '🙏', text: 'Lucky pet: tribute $1. Then thank me properly' }
+    ]
+  },
+  {
+    key: 'punish',
+    label: 'Punishment',
+    icon: '⛓️',
+    colors: ['#ff2d55', '#1a0408', '#8b3dff', '#0d0614'],
+    items: [
+      { icon: '🔇', text: 'Silent treatment for 24 hours', forfeit: 30 },
+      { icon: '✍️', text: '200 lines of apology, handwritten', forfeit: 30 },
+      { icon: '🧎', text: 'Kneel on rice for 5 minutes', forfeit: 35 },
+      { icon: '🔒', text: 'Lock time extended by 3 days', forfeit: 75 },
+      { icon: '🎀', text: 'Wear a pink bow in your next photo', forfeit: 25 },
+      { icon: '📢', text: 'Confess your kinks in a voice note', forfeit: 40 },
+      { icon: '🧴', text: 'Cold shower, 3 minutes, send proof', forfeit: 30 },
+      { icon: '🪞', text: 'Say "I am a good sissy" 50 times to the mirror', forfeit: 35 },
+      { icon: '⏳', text: 'Denied for a full week', forfeit: 90 },
+      { icon: '📝', text: 'Write an essay on why you disappointed me', forfeit: 45 }
+    ]
+  },
+  {
+    key: 'confess',
+    label: 'Confess',
+    icon: '🤫',
+    colors: ['#c13dff', '#14061c', '#ff7ab8', '#1a0a14'],
+    items: [
+      { icon: '🤫', text: 'Confess your darkest fantasy. Every detail', forfeit: 40 },
+      { icon: '👗', text: 'Confess the first time you wore something feminine', forfeit: 30 },
+      { icon: '🔥', text: "Confess the kink you've never told anyone", forfeit: 45 },
+      { icon: '📱', text: 'Confess what you searched for last night', forfeit: 35 },
+      { icon: '😳', text: 'Confess your most embarrassing moment', forfeit: 25 },
+      { icon: '💭', text: 'Confess what you think about when you think of me', forfeit: 30 },
+      { icon: '🙈', text: 'Confess a secret your partner doesn\'t know', forfeit: 50 },
+      { icon: '⛓️', text: 'Confess how far you would go for me', forfeit: 35 },
+      { icon: '🍑', text: 'Confess your favorite toy, and how you use it', forfeit: 40 },
+      { icon: '🎭', text: "Confess a fantasy you're ashamed of", forfeit: 45 }
+    ]
+  }
+] as const
 
 export const rules = {
   universal: [
