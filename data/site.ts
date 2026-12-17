@@ -134,14 +134,18 @@ export const pricing = [
 
 // Spun on the task wheel. Keep them fun; real tasks are set in session.
 export const wheelTasks = [
-  'Kneel for 10 minutes',
-  'Paint your toes pink',
-  'Write 100 lines',
-  'Heels for one hour',
-  'Send a tribute',
-  'Lock it for 24h',
-  'Wear panties all day',
-  'Beg in a voice note'
+  { icon: '🧎', text: 'Kneel for 10 minutes' },
+  { icon: '💅', text: 'Paint your toes pink' },
+  { icon: '✍️', text: 'Write "I obey Mistress Kathy" 100 times' },
+  { icon: '👠', text: 'Wear heels for one hour' },
+  { icon: '💸', text: 'Send a tribute' },
+  { icon: '🔒', text: 'Stay locked for 24 hours' },
+  { icon: '🩲', text: 'Wear panties all day' },
+  { icon: '🎙️', text: 'Beg in a voice note' },
+  { icon: '💄', text: 'Full makeup, then send proof' },
+  { icon: '🙇', text: 'Edge and stop. No release today' },
+  { icon: '📸', text: 'Pose in your sissy outfit' },
+  { icon: '⛓️', text: 'Ask me for a punishment' }
 ]
 
 export const rules = {

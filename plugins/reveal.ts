@@ -14,7 +14,7 @@ export default defineNuxtPlugin((nuxtApp) => {
             }
           }
         },
-        { threshold: 0.15, rootMargin: '0px 0px -40px 0px' }
+        { threshold: 0, rootMargin: '0px 0px -30px 0px' }
       )
     }
     return io
@@ -25,7 +25,12 @@ export default defineNuxtPlugin((nuxtApp) => {
     mounted(el: HTMLElement, binding) {
       el.classList.add('reveal')
       if (binding.value) el.style.transitionDelay = `${binding.value}ms`
+      if (!('IntersectionObserver' in window)) { el.classList.add('is-visible'); return }
       getIO().observe(el)
+      // safety net: never leave content hidden
+      setTimeout(() => {
+        if (el.getBoundingClientRect().top < innerHeight) el.classList.add('is-visible')
+      }, 1500)
     },
     unmounted(el: HTMLElement) {
       io?.unobserve(el)

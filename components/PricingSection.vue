@@ -92,6 +92,22 @@ li {
 .leader { flex: 1; border-bottom: 1px dotted rgba(255,255,255,.18); translate: 0 -4px; }
 strong { font-weight: 600; color: #fff; }
 @keyframes row { from { opacity: 0; transform: translateX(-20px); } }
+@media (max-width: 700px) {
+  .tabs {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    margin-inline: -4vw;
+    padding: .3rem 4vw .8rem;
+    scrollbar-width: none;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 4vw, #000 calc(100% - 4vw), transparent);
+  }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tabs button { flex: none; scroll-snap-align: start; }
+  h3 { font-size: 1.8rem; }
+  li { font-size: .95rem; gap: .5rem; }
+}
 .fade-enter-active, .fade-leave-active { transition: opacity .3s; }
 .fade-enter-from, .fade-leave-to { opacity: 0; }
 </style>

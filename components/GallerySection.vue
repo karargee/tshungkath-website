@@ -1,5 +1,14 @@
 <script setup lang="ts">
-import { gallery } from '~/data/site'
+import { gallery, brand } from '~/data/site'
+
+const teasers = [
+  { label: 'Lingerie', a: '#ff2d95', b: '#3a0b2a', size: 'tall' },
+  { label: 'Heels & feet', a: '#8b3dff', b: '#160828', size: '' },
+  { label: 'Leather', a: '#e8c27a', b: '#2a1408', size: '' },
+  { label: 'Behind the scenes', a: '#ff7ab8', b: '#1e0a18', size: 'wide' },
+  { label: 'Sissy makeovers', a: '#c13dff', b: '#12061a', size: '' },
+  { label: 'Private', a: '#ff2d95', b: '#0f0510', size: 'tall' }
+]
 
 const images = gallery.map((f) => `/gallery/${f}`)
 const active = ref<number | null>(null)
@@ -43,11 +52,26 @@ onMounted(() => {
         </button>
       </div>
 
-      <div v-else v-reveal class="empty glass">
-        <div class="shimmer" />
-        <p>New photos coming soon.</p>
-        <small>Follow on Twitter or Telegram for the latest.</small>
+      <div v-else class="locked-grid">
+        <a
+          v-for="(t, i) in teasers"
+          :key="i"
+          v-reveal="(i % 3) * 110"
+          :href="brand.telegram"
+          target="_blank"
+          rel="noopener"
+          class="locked"
+          :class="t.size"
+          :style="{ '--a': t.a, '--b': t.b, '--d': `${i * -1.7}s` }"
+        >
+          <span class="lock">🔒</span>
+          <span class="cap">{{ t.label }}</span>
+        </a>
       </div>
+      <p v-if="!images.length" v-reveal class="unlock">
+        Full sets unlock on Telegram:
+        <a :href="brand.telegram" target="_blank" rel="noopener">{{ brand.telegramHandle }}</a>
+      </p>
     </div>
 
     <Transition name="lb">
@@ -91,6 +115,67 @@ onMounted(() => {
   animation: sweep 3.5s ease-in-out infinite;
 }
 @keyframes sweep { from { background-position: 150% 0; } to { background-position: -150% 0; } }
+
+.locked-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-auto-rows: 200px;
+  gap: 1rem;
+}
+.locked {
+  position: relative;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: .6rem;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background:
+    radial-gradient(circle at 30% 20%, var(--a), transparent 60%),
+    radial-gradient(circle at 80% 90%, var(--a), transparent 50%),
+    var(--b);
+  background-size: 180% 180%;
+  animation: drift 9s ease-in-out infinite alternate;
+  animation-delay: var(--d);
+  isolation: isolate;
+}
+.locked.tall { grid-row: span 2; }
+.locked.wide { grid-column: span 2; }
+.locked::before {
+  content: '';
+  position: absolute; inset: 0;
+  backdrop-filter: blur(18px);
+  background: repeating-linear-gradient(45deg, rgba(0,0,0,.12) 0 2px, transparent 2px 7px);
+  z-index: -1;
+}
+.locked::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(110deg, transparent 35%, rgba(255,255,255,.14) 50%, transparent 65%);
+  background-size: 250% 100%;
+  animation: sweep 4s ease-in-out infinite;
+  animation-delay: var(--d);
+}
+.lock {
+  font-size: 2rem;
+  transition: transform .5s cubic-bezier(.2,.9,.2,1.4);
+}
+.cap {
+  font-size: .72rem;
+  letter-spacing: .26em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,.85);
+}
+.locked:hover .lock { transform: scale(1.3) rotate(-12deg); }
+.locked:hover { border-color: rgba(255,45,149,.6); }
+@keyframes drift { to { background-position: 100% 100%; } }
+.unlock { text-align: center; color: var(--muted); margin-top: 2rem; }
+.unlock a { color: #6fd0ff; font-weight: 600; }
+@media (max-width: 700px) {
+  .locked-grid { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 160px; gap: .7rem; }
+  .locked.wide { grid-column: span 2; }
+}
 
 .lightbox {
   position: fixed; inset: 0; z-index: 500;
