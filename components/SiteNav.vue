@@ -14,6 +14,8 @@ const scrolled = ref(false)
 const open = ref(false)
 const progress = ref(0)
 
+watch(open, (v) => document.body.classList.toggle('locked', v))
+
 onMounted(() => {
   const onScroll = () => {
     scrolled.value = scrollY > 30
@@ -52,8 +54,20 @@ onMounted(() => {
   transition: background .5s, backdrop-filter .5s, padding .5s;
   padding: 1.4rem 0;
 }
-.nav.scrolled { background: rgba(7,4,10,.72); backdrop-filter: blur(18px); padding: .8rem 0; }
+.nav::before {
+  content: '';
+  position: absolute; inset: 0;
+  z-index: -1;
+  background: rgba(7,4,10,.72);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  opacity: 0;
+  transition: opacity .5s;
+}
+.nav.scrolled { padding: .8rem 0; }
+.nav.scrolled::before { opacity: 1; }
 .bar { display: flex; align-items: center; justify-content: space-between; }
+.logo { position: relative; z-index: 2; }
 .logo {
   font-family: var(--serif);
   font-size: 1.7rem;

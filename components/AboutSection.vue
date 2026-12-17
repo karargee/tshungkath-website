@@ -4,7 +4,7 @@ const portrait = gallery[0] ? `/gallery/${gallery[0]}` : null
 </script>
 
 <template>
-  <section id="about">
+  <section id="about" class="about">
     <div class="container grid">
       <div v-reveal class="visual">
         <div class="frame">
@@ -29,6 +29,7 @@ const portrait = gallery[0] ? `/gallery/${gallery[0]}` : null
 </template>
 
 <style scoped>
+.about { overflow: hidden; }
 .grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: clamp(3rem, 7vw, 7rem); align-items: center; }
 .visual { position: relative; aspect-ratio: 4 / 5; max-width: 440px; width: 100%; justify-self: center; }
 .frame {
