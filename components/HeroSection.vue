@@ -1,5 +1,8 @@
 <script setup lang="ts">
-import { brand } from '~/data/site'
+import { brand, heroImage, gallery } from '~/data/site'
+
+const heroFile = heroImage || gallery[0] || ''
+const heroSrc = heroFile ? `/gallery/${heroFile}` : null
 
 const canvas = ref<HTMLCanvasElement | null>(null)
 const hero = ref<HTMLElement | null>(null)
@@ -86,6 +89,9 @@ onMounted(() => {
 
 <template>
   <section id="home" ref="hero" class="hero">
+    <div v-if="heroSrc" class="photo" aria-hidden="true">
+      <img :src="heroSrc" alt="" fetchpriority="high" />
+    </div>
     <div class="blob b1" />
     <div class="blob b2" />
     <div class="blob b3" />
@@ -119,6 +125,24 @@ onMounted(() => {
   text-align: center;
 }
 .field { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+.photo { position: absolute; inset: 0; overflow: hidden; }
+.photo img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  object-position: center 25%;
+  translate: calc(var(--px) * -14px) calc(var(--py) * -14px);
+  animation: kenburns 24s ease-in-out infinite alternate, photoIn 2s ease-out both;
+}
+.photo::after {
+  content: '';
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse at center, rgba(7,4,10,.35), rgba(7,4,10,.85) 75%),
+    linear-gradient(180deg, rgba(7,4,10,.5), transparent 30%, transparent 60%, var(--bg));
+}
+@keyframes kenburns { from { transform: scale(1.05); } to { transform: scale(1.18) translate(-2%, -2%); } }
+@keyframes photoIn { from { opacity: 0; filter: blur(10px); } }
 
 .blob {
   position: absolute;

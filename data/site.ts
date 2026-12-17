@@ -167,6 +167,10 @@ export const rules = {
   ]
 }
 
+// Home page background photo: a file name from /public/gallery, e.g. 'hero.jpg'.
+// Leave empty to use the first gallery photo (or no photo if the gallery is empty).
+export const heroImage = ''
+
 // Put YOUR OWN photos in /public/gallery and list the file names here.
 // Only use photos of yourself that you took or own the rights to.
 export const gallery: string[] = []
