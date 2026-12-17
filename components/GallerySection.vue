@@ -2,12 +2,14 @@
 import { gallery, brand } from '~/data/site'
 
 const teasers = [
-  { label: 'Lingerie', a: '#ff2d95', b: '#3a0b2a', size: 'tall' },
-  { label: 'Heels & feet', a: '#8b3dff', b: '#160828', size: '' },
-  { label: 'Leather', a: '#e8c27a', b: '#2a1408', size: '' },
-  { label: 'Behind the scenes', a: '#ff7ab8', b: '#1e0a18', size: 'wide' },
-  { label: 'Sissy makeovers', a: '#c13dff', b: '#12061a', size: '' },
-  { label: 'Private', a: '#ff2d95', b: '#0f0510', size: 'tall' }
+  { label: 'Lingerie', art: 'lips', neon: '#ff4fa8', a: '#ff2d95', b: '#2a0820', size: 'tall' },
+  { label: 'Heels & feet', art: 'heel', neon: '#c08bff', a: '#8b3dff', b: '#12061f', size: '' },
+  { label: 'Leather', art: 'crop', neon: '#ffd28a', a: '#b8873a', b: '#1c0e06', size: '' },
+  { label: 'Restraints', art: 'cuffs', neon: '#7fe0ff', a: '#2a7fff', b: '#071020', size: 'wide' },
+  { label: 'Sissy makeovers', art: 'lipstick', neon: '#ff7ad0', a: '#c13dff', b: '#12061a', size: '' },
+  { label: 'Owned', art: 'collar', neon: '#ff4f6d', a: '#ff2d55', b: '#14040a', size: 'tall' },
+  { label: 'Goddess', art: 'crown', neon: '#ffd86b', a: '#e8c27a', b: '#160d04', size: '' },
+  { label: 'Private', art: 'lock', neon: '#ff4fa8', a: '#ff2d95', b: '#0f0510', size: '' }
 ]
 
 const images = gallery.map((f) => `/gallery/${f}`)
@@ -64,8 +66,8 @@ onMounted(() => {
           :class="t.size"
           :style="{ '--a': t.a, '--b': t.b, '--d': `${i * -1.7}s` }"
         >
-          <span class="lock">🔒</span>
-          <span class="cap">{{ t.label }}</span>
+          <span class="art"><NeonArt :name="t.art" :color="t.neon" :delay="(i % 3) * 150" /></span>
+          <span class="cap"><span class="lock">🔒</span> {{ t.label }}</span>
         </a>
       </div>
       <p v-if="!images.length" v-reveal class="unlock">
@@ -132,8 +134,8 @@ onMounted(() => {
   overflow: hidden;
   border: 1px solid var(--line);
   background:
-    radial-gradient(circle at 30% 20%, var(--a), transparent 60%),
-    radial-gradient(circle at 80% 90%, var(--a), transparent 50%),
+    radial-gradient(circle at 30% 20%, color-mix(in srgb, var(--a) 45%, transparent), transparent 60%),
+    radial-gradient(circle at 80% 90%, color-mix(in srgb, var(--a) 35%, transparent), transparent 55%),
     var(--b);
   background-size: 180% 180%;
   animation: drift 9s ease-in-out infinite alternate;
@@ -157,10 +159,15 @@ onMounted(() => {
   animation: sweep 4s ease-in-out infinite;
   animation-delay: var(--d);
 }
-.lock {
-  font-size: 2rem;
-  transition: transform .5s cubic-bezier(.2,.9,.2,1.4);
+.art {
+  width: 46%;
+  max-width: 130px;
+  aspect-ratio: 1;
+  transition: transform .6s cubic-bezier(.2,.9,.2,1.3);
 }
+.locked.tall .art { width: 58%; }
+.lock { display: inline-block; font-size: .9rem; transition: transform .5s cubic-bezier(.2,.9,.2,1.4); }
+.locked:hover .art { transform: scale(1.1) rotate(-4deg); }
 .cap {
   font-size: .72rem;
   letter-spacing: .26em;
@@ -175,6 +182,8 @@ onMounted(() => {
 @media (max-width: 700px) {
   .locked-grid { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 160px; gap: .7rem; }
   .locked.wide { grid-column: span 2; }
+  .locked.tall:nth-child(6) { grid-row: auto; }
+  .cap { font-size: .6rem; letter-spacing: .16em; text-align: center; padding: 0 .5rem; }
 }
 
 .lightbox {

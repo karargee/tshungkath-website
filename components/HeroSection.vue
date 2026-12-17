@@ -97,6 +97,8 @@ onMounted(() => {
     <div class="blob b3" />
     <canvas ref="canvas" class="field" aria-hidden="true" />
     <div class="rings" aria-hidden="true"><i /><i /><i /></div>
+    <div class="neon-float n1 is-visible" aria-hidden="true"><NeonArt name="heel" color="#ff4fa8" :delay="900" /></div>
+    <div class="neon-float n2 is-visible" aria-hidden="true"><NeonArt name="lips" color="#c08bff" :delay="1500" /></div>
 
     <div class="container content">
       <span class="eyebrow intro" style="--d: .2s">Trans Mistress · Sissy Trainer · Your Obsession</span>
@@ -162,6 +164,23 @@ onMounted(() => {
 @keyframes float1 { 50% { transform: translate(8vw, 10vh) scale(1.15) rotate(30deg); border-radius: 40% 60% 55% 45%; } }
 @keyframes float2 { 50% { transform: translate(-10vw, -8vh) scale(.9) rotate(-40deg); border-radius: 60% 40% 45% 55%; } }
 
+.neon-float {
+  position: absolute;
+  z-index: 1;
+  width: clamp(110px, 18vw, 240px);
+  aspect-ratio: 1;
+  opacity: .55;
+  pointer-events: none;
+}
+.n1 { left: 6%; bottom: 14%; rotate: -14deg; animation: hover1 9s ease-in-out infinite;
+  translate: calc(var(--px) * -24px) calc(var(--py) * -24px); }
+.n2 { right: 7%; top: 16%; rotate: 12deg; animation: hover1 11s ease-in-out infinite reverse;
+  translate: calc(var(--px) * 30px) calc(var(--py) * 30px); }
+@keyframes hover1 { 50% { transform: translateY(-18px) rotate(4deg); } }
+@media (max-width: 700px) {
+  .n1 { left: -4%; bottom: 8%; width: 120px; opacity: .4; }
+  .n2 { right: -2%; top: 11%; width: 110px; opacity: .4; }
+}
 .rings { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none; }
 .rings i {
   position: absolute;

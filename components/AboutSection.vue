@@ -9,7 +9,10 @@ const portrait = gallery[0] ? `/gallery/${gallery[0]}` : null
       <div v-reveal class="visual">
         <div class="frame">
           <img v-if="portrait" :src="portrait" :alt="`Portrait of ${brand.owner}`" />
-          <div v-else class="mono">K</div>
+          <div v-else class="mono">
+            <span class="crown"><NeonArt name="crown" color="#ffd86b" /></span>
+            <span class="k">K</span>
+          </div>
         </div>
         <div class="orbit" aria-hidden="true"><span /></div>
       </div>
@@ -43,7 +46,7 @@ const portrait = gallery[0] ? `/gallery/${gallery[0]}` : null
 .visual:hover .frame img { transform: scale(1.06); }
 .mono {
   height: 100%;
-  display: grid; place-items: center;
+  display: grid; place-items: center; align-content: center;
   font-family: var(--serif);
   font-size: 14rem;
   font-style: italic;
@@ -54,6 +57,8 @@ const portrait = gallery[0] ? `/gallery/${gallery[0]}` : null
   animation: pan 8s ease-in-out infinite alternate;
 }
 @keyframes pan { to { background-position: 100% 100%; } }
+.crown { display: block; width: 38%; margin: 0 auto .4rem; }
+.k { display: block; line-height: .9; font-size: clamp(7rem, 30vw, 11rem); }
 .orbit {
   position: absolute; inset: -22px;
   border: 1px dashed rgba(255,122,184,.3);
